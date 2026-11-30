@@ -7,10 +7,15 @@ import { SealAuditView } from './SealAuditView';
 import { SealTraceabilityView } from './SealTraceabilityView';
 import { KPIsView } from './KPIsView';
 import { StaffConfigView } from './StaffConfigView';
+import { LoginView } from './LoginView';
 import { useApp } from '../context/AppContext';
 
 export const MainLayout: React.FC = () => {
-  const { activeView } = useApp();
+  const { activeView, isAuthenticated } = useApp();
+
+  if (!isAuthenticated) {
+    return <LoginView />;
+  }
 
   return (
     <div className="min-h-screen bg-surface flex flex-col font-body">

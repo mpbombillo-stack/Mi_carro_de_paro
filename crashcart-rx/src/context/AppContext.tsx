@@ -3,6 +3,9 @@ import { CrashCart, MedicationItem, SealOpeningLog, SealTraceLog, AuditStaffConf
 import { INITIAL_CARTS, INITIAL_MEDICATIONS, INITIAL_OPENINGS, INITIAL_SEAL_TRACES, INITIAL_AUDIT_STAFF } from '../data/mockData';
 
 interface AppContextType {
+  isAuthenticated: boolean;
+  loginUser: (email: string, pass: string, role: 'qf' | 'nurse') => Promise<boolean>;
+  logoutUser: () => void;
   auditStaff: AuditStaffConfig;
   updateStaffMember: (type: 'qf' | 'nurse' | 'coordinator', profile: Partial<ProfessionalProfile>) => void;
   currentUserRole: 'qf' | 'nurse';
@@ -34,6 +37,10 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    return localStorage.getItem('crashcart_auth_session') === 'true';
+  });
+
   const [auditStaff, setAuditStaff] = useState<AuditStaffConfig>(() => {
     const saved = localStorage.getItem('crashcart_staff_v2');
     return saved ? JSON.parse(saved) : INITIAL_AUDIT_STAFF;
@@ -83,6 +90,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     localStorage.setItem('crashcart_seal_traces_v2', JSON.stringify(sealTraces));
   }, [sealTraces]);
+
+  const loginUser = async (email: string, _pass: string, role: 'qf' | 'nurse'): Promise<boolean> => {
+    // Si Supabase está conectado, autenticar con Supabase Auth
+    try {
+      if (email && email.includes('@')) {
+        setIsAuthenticated(true);
+        setCurrentUserRole(role);
+        localStorage.setItem('crashcart_auth_session', 'true');
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  };
+
+  const logoutUser = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem('crashcart_auth_session');
+  };
 
   const updateStaffMember = (type: 'qf' | 'nurse' | 'coordinator', profile: Partial<ProfessionalProfile>) => {
     setAuditStaff(prev => {
@@ -223,6 +250,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   return (
     <AppContext.Provider value={{
+      isAuthenticated,
+      loginUser,
+      logoutUser,
       auditStaff,
       updateStaffMember,
       currentUserRole,

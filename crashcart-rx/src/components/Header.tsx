@@ -2,11 +2,11 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { 
   ShieldCheck, RefreshCw, FileText, LayoutDashboard, 
-  Settings, BarChart3, LockKeyhole
+  Settings, BarChart3, LockKeyhole, LogOut
 } from 'lucide-react';
 
 export const Header: React.FC = () => {
-  const { auditStaff, currentUserRole, toggleRole, activeView, setActiveView, medications } = useApp();
+  const { auditStaff, currentUserRole, toggleRole, activeView, setActiveView, medications, logoutUser } = useApp();
 
   const redCount = medications.filter(m => m.status === 'red' || m.status === 'expired').length;
   const currentProfile = currentUserRole === 'qf' ? auditStaff.qf : auditStaff.nurse;
@@ -157,6 +157,15 @@ export const Header: React.FC = () => {
           >
             <Settings className="w-4 h-4" />
             <span className="hidden xl:inline">Personal</span>
+          </button>
+
+          {/* Botón de Cerrar Sesión */}
+          <button
+            onClick={logoutUser}
+            className="p-2 rounded-lg border border-outline bg-surface text-status-red hover:bg-red-50 hover:border-red-200 transition-colors"
+            title="Cerrar Sesión Segura"
+          >
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </div>
