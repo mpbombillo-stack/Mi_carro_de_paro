@@ -30,17 +30,27 @@ export const MainLayout: React.FC = () => {
         {activeView === 'staff-config' && <StaffConfigView />}
       </main>
 
-      <footer className="border-t border-outline bg-surface-card py-4 px-6 text-center text-xs text-on-surface-muted font-body">
-        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+      <footer className="border-t border-outline bg-surface-card py-4 px-6 text-xs text-on-surface-muted font-body">
+        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <img 
               src="/logo-clinica-santillana.png" 
               alt="Clínica Santillana" 
               className="h-6 w-auto object-contain bg-white px-1 py-0.5 rounded border border-outline"
             />
-            <span>VERIFICACIÓN STOCK CARRO DE PARO Y KITS © 2026 — Sistema de Gestión Clínica Hospitalaria</span>
+            <span>VERIFICACIÓN STOCK CARRO DE PARO Y KITS © 2026</span>
+            <span className="text-on-surface-muted">·</span>
+            <span>By <strong>Quimera Rx</strong> (Q.F. Mauricio Alejandro Suaza Gutierrez)</span>
+            <a 
+              href="https://instagram.com/Quimera_Rx" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-primary hover:underline font-mono font-bold"
+            >
+              @Quimera_Rx
+            </a>
           </div>
-          <span className="font-mono text-[11px]">Inventario Oficial Estandarizado · ADT-SRF-FR-025 · Versión 2.0</span>
+          <span className="font-mono text-[11px] shrink-0">ADT-SRF-FR-025 · Versión 2.0</span>
         </div>
       </footer>
     </div>

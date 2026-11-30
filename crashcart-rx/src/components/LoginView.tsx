@@ -194,9 +194,25 @@ export const LoginView: React.FC = () => {
           </div>
         </div>
 
-        <div className="text-center text-[11px] text-on-surface-muted space-y-1">
-          <p>Trazabilidad criptográfica protegida por Row Level Security (RLS) en Supabase.</p>
-          <p>© 2026 Clínica Santillana — Manizales, Caldas.</p>
+        <div className="text-center text-[11px] text-on-surface-muted space-y-1.5">
+          <div className="p-2.5 rounded-xl bg-surface-card border border-outline shadow-2xs inline-block">
+            <span className="text-xs font-bold text-primary font-headline block">
+              Desarrollado por Quimera Rx
+            </span>
+            <span className="text-[11px] text-on-surface font-medium block">
+              Q.F. Mauricio Alejandro Suaza Gutierrez
+            </span>
+            <a 
+              href="https://instagram.com/Quimera_Rx" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[10px] text-primary hover:underline font-mono font-bold inline-flex items-center gap-1 mt-0.5"
+            >
+              Instagram: @Quimera_Rx ↗
+            </a>
+          </div>
+          <p className="text-[10px] text-on-surface-muted">Trazabilidad protegida por Row Level Security (RLS) en Supabase.</p>
+          <p className="text-[10px] text-on-surface-muted">© 2026 Clínica Santillana — Manizales, Caldas.</p>
         </div>
       </div>
     </div>
