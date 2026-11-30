@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Ejecutivo — CrashCart RX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F4C81',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#001C37',
+        'primary-hover': '#0A3A63',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-expired': '#881337',
+        'on-status-expired': '#FFFFFF',
+        'status-expired-container': '#FFF1F2',
+        'on-status-expired-container': '#881337',
+        'status-red': '#DC2626',
+        'on-status-red': '#FFFFFF',
+        'status-red-container': '#FEF2F2',
+        'on-status-red-container': '#991B1B',
+        'status-amber': '#D97706',
+        'on-status-amber': '#1E293B',
+        'status-amber-container': '#FFFBEB',
+        'on-status-amber-container': '#92400E',
+        'status-green': '#059669',
+        'on-status-green': '#02211A',
+        'status-green-container': '#ECFDF5',
+        'on-status-green-container': '#065F46',
+        'status-backorder': '#475569',
+        'on-status-backorder': '#FFFFFF',
+        'status-backorder-container': '#F1F5F9',
+        'on-status-backorder-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-surface block leading-tight">CrashCart RX</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted block">ADT-SRF-FR-025</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+            <a href="../dashboard-ejecutivo/DashboardEjecutivo.html" class="px-3.5 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+              Dashboard Global
+            </a>
+            <a href="../planificador-rotacion/PlanificadorRotacion.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg flex items-center gap-1.5">
+              <span>Para Cambiar y Reemplazar</span>
+              <span class="px-2 py-0.5 rounded-full bg-status-red text-on-status-red font-mono text-mono-sm tabular-nums">180</span>
+            </a>
+            <a href="../apertura-firma-digital/AperturaYFirmaDigital.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+              Apertura y Firmas
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" id="role-toggle-btn" onclick="toggleRole()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-muted border border-outline-strong text-on-surface hover:border-primary transition-colors duration-state-change" title="Cambiar perfil demo">
+            <span class="w-2 h-2 rounded-full bg-status-green" aria-hidden="true"></span>
+            <span id="role-label" class="font-label text-label-sm">QF Admin · Dra. L. Valencia</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+      <!-- Global Clinical Omnibox Search -->
+      <section class="bg-surface-card border border-outline rounded-lg p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Buscador Clínico Global (Requerimientos Médicos)</h1>
+            <p class="font-body text-body-sm text-on-surface-muted">Localiza en segundos principio activo, insumo o calibre en los 19 carros y kits activos.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-body text-body-sm text-on-surface-muted">Búsquedas frecuentes:</span>
+            <button type="button" onclick="quickSearch(&#39;Adrenalina&#39;)" class="px-2.5 py-1 rounded-full bg-surface-muted hover:bg-primary-container text-on-surface font-label text-label-sm">Adrenalina</button>
+            <button type="button" onclick="quickSearch(&#39;Amiodarona&#39;)" class="px-2.5 py-1 rounded-full bg-surface-muted hover:bg-primary-container text-on-surface font-label text-label-sm">Amiodarona</button>
+            <button type="button" onclick="quickSearch(&#39;Spinocan #25&#39;)" class="px-2.5 py-1 rounded-full bg-surface-muted hover:bg-primary-container text-on-surface font-label text-label-sm">Spinocan #25</button>
+            <button type="button" onclick="quickSearch(&#39;Tubo Endotraqueal&#39;)" class="px-2.5 py-1 rounded-full bg-surface-muted hover:bg-primary-container text-on-surface font-label text-label-sm">Tubo Endotraqueal</button>
+            <button type="button" onclick="quickSearch(&#39;Labetalol&#39;)" class="px-2.5 py-1 rounded-full bg-surface-muted hover:bg-primary-container text-on-surface font-label text-label-sm">Labetalol</button>
+          </div>
+        </div>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-4 text-primary text-headline-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="omnibox-input" type="search" oninput="runOmnibox(this.value)" placeholder="Escribir principio activo, insumo o calibre (ej. Adrenalina, Amiodarona, Spinocan #25, Labetalol)..." class="w-full pl-12 pr-4 py-3 rounded-md bg-surface border border-outline-strong text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </div>
+
+        <!-- Instant Omnibox Results -->
+        <div id="omnibox-results" class="hidden border-t border-outline pt-3 flex flex-col gap-2"></div>
+      </section>
+
+      <!-- 5 Interactive KPI Cards -->
+      <section aria-label="Indicadores clave de inventario" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+        <button type="button" onclick="filterByKpi(&#39;all&#39;)" id="kpi-all" class="text-left bg-surface-card border-2 border-primary rounded-md p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted">Carros y Kits Activos</span>
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">inventory</span>
+          </div>
+          <div>
+            <span class="font-display text-display-lg text-on-surface tabular-nums block">19</span>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">1.130 líneas · 2.677 uds</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="filterByKpi(&#39;expired&#39;)" id="kpi-expired" class="text-left bg-surface-card border border-outline hover:border-status-expired rounded-md p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-label text-label-sm uppercase text-status-expired">Ítems Vencidos</span>
+            <span class="material-symbols-outlined text-status-expired text-headline-md" aria-hidden="true">dangerous</span>
+          </div>
+          <div>
+            <span class="font-display text-display-lg text-status-expired tabular-nums block">7</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Acción inmediata</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="filterByKpi(&#39;red&#39;)" id="kpi-red" class="text-left bg-surface-card border border-outline hover:border-status-red rounded-md p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-label text-label-sm uppercase text-status-red">Alerta Roja (&lt; 6m)</span>
+            <span class="material-symbols-outlined text-status-red text-headline-md" aria-hidden="true">error</span>
+          </div>
+          <div>
+            <span class="font-display text-display-lg text-status-red tabular-nums block">173</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Para Cambiar y Reemplazar</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="filterByKpi(&#39;amber&#39;)" id="kpi-amber" class="text-left bg-surface-card border border-outline hover:border-status-amber rounded-md p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-label text-label-sm uppercase text-on-status-amber-container">Amarilla (6–12m)</span>
+            <span class="material-symbols-outlined text-status-amber text-headline-md" aria-hidden="true">schedule</span>
+          </div>
+          <div>
+            <span class="font-display text-display-lg text-on-surface tabular-nums block">237</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Seguimiento programado</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="filterByKpi(&#39;backorder&#39;)" id="kpi-backorder" class="text-left bg-surface-card border border-outline hover:border-status-backorder rounded-md p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-label text-label-sm uppercase text-status-backorder">Desabastecidos</span>
+            <span class="material-symbols-outlined text-status-backorder text-headline-md" aria-hidden="true">inventory_2</span>
+          </div>
+          <div>
+            <span class="font-display text-display-lg text-status-backorder tabular-nums block">5</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Contingencia INVIMA</span>
+          </div>
+        </button>
+      </section>
+
+      <!-- 19 Crash Carts & Kits Grid -->
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Cuadrícula de Carros de Paro y Kits Asistenciales</h2>
+            <p id="grid-subtitle" class="font-body text-body-sm text-on-surface-muted">Mostrando las 19 unidades activas por servicio hospitalario.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="../detalle-carro-kit/DetalleCarroKit.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span>Abrir Checklist Urgencias</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="carts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const CARTS = [
+      { id: 1, name: "Carro de Paro Urgencias", service: "Urgencias · Piso 1", status: "red", statusLabel: "Rojo (<6m)", seal: "#22213390", lastAudit: "2026-11-15", nextAudit: "2026-12-15", alerts: "12 ítems <6m" },
+      { id: 2, name: "Kit Rojo", service: "Urgencias / Obstetricia", status: "amber", statusLabel: "Amarillo (6-12m)", seal: "Med: #22213390 · Líq: #22213391", lastAudit: "2026-11-18", nextAudit: "2026-12-18", alerts: "Doble precinto" },
+      { id: 3, name: "Kit Punción Lumbar Urgencias", service: "Urgencias · Procedimientos", status: "green", statusLabel: "Vigente (>12m)", seal: "#22213402", lastAudit: "2026-11-10", nextAudit: "2026-12-10", alerts: "Sin novedades" },
+      { id: 4, name: "Kit Pediátrico Urgencias", service: "Urgencias Pediatría", status: "red", statusLabel: "Rojo (<6m)", seal: "#22213411", lastAudit: "2026-11-14", nextAudit: "2026-12-14", alerts: "9 ítems <6m" },
+      { id: 5, name: "Código Azul COVID", service: "Aislamiento Respiratorio", status: "green", statusLabel: "Vigente (>12m)", seal: "#22213419", lastAudit: "2026-11-12", nextAudit: "2026-12-12", alerts: "Sin novedades" },
+      { id: 6, name: "Stock Cirugía Salas", service: "Quirófanos · Piso 2", status: "expired", statusLabel: "Vencido (2)", seal: "#22213425", lastAudit: "2026-11-05", nextAudit: "2026-12-05", alerts: "2 vencidos · 14 <6m" },
+      { id: 7, name: "Carro de Paro Cirugía Observación", service: "Recuperación Quirúrgica", status: "amber", statusLabel: "Amarillo (6-12m)", seal: "#22213430", lastAudit: "2026-11-16", nextAudit: "2026-12-16", alerts: "18 ítems 6-12m" },
+      { id: 8, name: "Kit UCI", service: "Cuidado Intensivo Adultos", status: "red", statusLabel: "Rojo (<6m)", seal: "#22213444", lastAudit: "2026-11-20", nextAudit: "2026-12-20", alerts: "15 ítems <6m" },
+      { id: 9, name: "Maleta UCI Transporte", service: "Traslado Asistencial", status: "green", statusLabel: "Vigente (>12m)", seal: "#22213451", lastAudit: "2026-11-19", nextAudit: "2026-12-19", alerts: "Sin novedades" },
+      { id: 10, name: "Kit Atención Ataque Sustancias Químicas", service: "Urgencias · Triage", status: "green", statusLabel: "Vigente (>12m)", seal: "#22213460", lastAudit: "2026-11-08", nextAudit: "2026-12-08", alerts: "Sin novedades" },
+      { id: 11, name: "Carro de Paro Endoscopia", service: "Gastroenterología", status: "amber", statusLabel: "Amarillo (6-12m)", seal: "#22213468", lastAudit: "2026-11-11", nextAudit: "2026-12-11", alerts: "7 ítems 6-12m" },
+      { id: 12, name: "Carro de Paro Imágenes Diagnósticas", service: "Radiología y TAC", status: "red", statusLabel: "Rojo (<6m)", seal: "#22213472", lastAudit: "2026-11-13", nextAudit: "2026-12-13", alerts: "6 ítems <6m" },
+      { id: 13, name: "Carro de Paro Hospitalización 3° Piso", service: "Hospitalización Piso 3", status: "expired", statusLabel: "Vencido (3)", seal: "#22213480", lastAudit: "2026-11-03", nextAudit: "2026-12-03", alerts: "3 vencidos" },
+      { id: 14, name: "Carro de Paro Hospitalización 6° Piso", service: "Hospitalización Piso 6", status: "backorder", statusLabel: "Back-order (2)", seal: "#22213485", lastAudit: "2026-11-17", nextAudit: "2026-12-17", alerts: "Abacavir / Nifedipino" },
+      { id: 15, name: "Kit Entubación Difícil", service: "Vía Aérea · Urgencias", status: "green", statusLabel: "Vigente (>12m)", seal: "Sin Candado (Acceso Inmediato)", lastAudit: "2026-11-22", nextAudit: "2026-12-22", alerts: "Sin precinto" },
+      { id: 16, name: "Kit Pediátrico 6° Piso", service: "Hospitalización Pediátrica", status: "amber", statusLabel: "Amarillo (6-12m)", seal: "#22213493", lastAudit: "2026-11-09", nextAudit: "2026-12-09", alerts: "11 ítems 6-12m" },
+      { id: 17, name: "Kit Forense de Violencia", service: "Urgencias · Ruta Integral", status: "red", statusLabel: "Rojo (<6m)", seal: "#22213501", lastAudit: "2026-11-07", nextAudit: "2026-12-07", alerts: "Prueba VIH FV 2027-01" },
+      { id: 18, name: "Kit Post Exposición < 13 años", service: "Pediatría / Urgencias", status: "backorder", statusLabel: "Back-order (1)", seal: "#22213509", lastAudit: "2026-11-15", nextAudit: "2026-12-15", alerts: "Lopinavir/Ritonavir" },
+      { id: 19, name: "Kit Post Exposición > 13 años", service: "Urgencias Adultos", status: "expired", statusLabel: "Vencido (2)", seal: "#22213514", lastAudit: "2026-11-04", nextAudit: "2026-12-04", alerts: "2 vencidos · Back-order" }
+    ];
+
+    const OMNIBOX_DB = [
+      { item: "Adrenalina (Epinefrina) 1 mg/ml", cart: "Carro de Paro Urgencias", qty: "10 amp", lot: "ADR-9921", fv: "2027-08-30", note: "Vital No Disponible" },
+      { item: "Adrenalina (Epinefrina) 1 mg/ml", cart: "Kit UCI", qty: "12 amp", lot: "ADR-9921", fv: "2027-08-30", note: "Vital No Disponible" },
+      { item: "Amiodarona 150 mg/3 ml", cart: "Carro de Paro Urgencias", qty: "6 amp", lot: "AMI-4410", fv: "2027-06-15", note: "Vital No Disponible" },
+      { item: "Spinocan #25 (Aguja Espinal)", cart: "Kit Punción Lumbar Urgencias", qty: "4 uds", lot: "SP25-772", fv: "2028-03-20", note: "Disponible" },
+      { item: "Tubo Endotraqueal #5.5", cart: "Kit Pediátrico Urgencias", qty: "2 uds", lot: "TET-5519", fv: "2027-02-01", note: "Rojo (<6m)" },
+      { item: "Tubo Endotraqueal #7.5", cart: "Kit Entubación Difícil", qty: "3 uds", lot: "TET-7501", fv: "2028-01-15", note: "Sin Candado" },
+      { item: "Labetalol 100 mg/20 ml", cart: "Kit Rojo", qty: "4 amp", lot: "LAB-3012", fv: "2027-09-10", note: "Doble precinto" },
+      { item: "Lidocaína Jalea 2% 30g", cart: "Carro de Paro Urgencias", qty: "2 tubos", lot: "L-88412A", fv: "2027-01-31", note: "Rojo (<6m)" },
+      { item: "Naloxona 0.4 mg/ml", cart: "Carro de Paro Cirugía Observación", qty: "3 amp", lot: "NAL-1120", fv: "2027-02-28", note: "Rojo (<6m)" },
+      { item: "Abacavir 300 mg", cart: "Kit Post Exposición > 13 años", qty: "0 tab", lot: "N/A", fv: "2027-04-01", note: "Desabastecido INVIMA" }
+    ];
+
+    function badgeClass(status) {
+      if (status === 'expired') return 'bg-status-expired text-on-status-expired';
+      if (status === 'red') return 'bg-status-red-container text-on-status-red-container';
+      if (status === 'amber') return 'bg-status-amber-container text-on-status-amber-container';
+      if (status === 'backorder') return 'bg-status-backorder-container text-on-status-backorder-container border border-outline-strong';
+      return 'bg-status-green-container text-on-status-green-container';
+    }
+
+    function renderGrid(filter) {
+      const grid = document.getElementById('carts-grid');
+      const items = filter === 'all' ? CARTS : CARTS.filter(c => c.status === filter);
+      document.getElementById('grid-subtitle').textContent = `Mostrando ${items.length} de 19 carros y kits asistenciales.`;
+      grid.innerHTML = items.map(c => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+          class="bg-surface-card border border-outline rounded-md p-4 flex flex-col justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-body text-body-sm text-on-surface-muted">${c.service}</p>
+              <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeClass(c.status)}">${c.statusLabel}</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface leading-snug">${c.name}</h3>
+          </header>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline">
+            <div>
+              <span class="font-body text-body-sm text-on-surface-muted block">Candado</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">${c.seal}</span>
+            </div>
+            <div>
+              <span class="font-body text-body-sm text-on-surface-muted block">Próx. revisión</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">${c.nextAudit}</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-2 pt-2 border-t border-outline">
+            <span class="font-body text-body-sm text-on-surface-muted">Últ: ${c.lastAudit}</span>
+            <a href="../detalle-carro-kit/DetalleCarroKit.html" class="font-label text-label-sm text-primary hover:text-primary-hover">Abrir detalle →</a>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function filterByKpi(filter) {
+      ['all', 'expired', 'red', 'amber', 'backorder'].forEach(k => {
+        const el = document.getElementById('kpi-' + k);
+        el.classList.toggle('border-2', k === filter);
+        el.classList.toggle('border-primary', k === filter);
+        el.classList.toggle('border-outline', k !== filter);
+      });
+      renderGrid(filter);
+    }
+
+    function runOmnibox(query) {
+      const box = document.getElementById('omnibox-results');
+      const q = query.trim().toLowerCase();
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const hits = OMNIBOX_DB.filter(r => r.item.toLowerCase().includes(q) || r.cart.toLowerCase().includes(q));
+      box.classList.remove('hidden');
+      if (!hits.length) {
+        box.innerHTML = `<p class="font-body text-body-sm text-on-surface-muted">No se encontraron existencias para "${query}".</p>`;
+        return;
+      }
+      box.innerHTML = hits.map(h => `
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded bg-surface border border-outline">
+          <div>
+            <span class="font-label text-label-lg text-on-surface">${h.item}</span>
+            <span class="font-body text-body-sm text-on-surface-muted block">Ubicación: <strong class="text-primary">${h.cart}</strong></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface-card border border-outline tabular-nums">Cant: ${h.qty}</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Lote: ${h.lot}</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">FV: ${h.fv}</span>
+            <span class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">${h.note}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById('omnibox-input');
+      input.value = term;
+      runOmnibox(term);
+    }
+
+    let currentRole = 'qf';
+    function toggleRole() {
+      currentRole = currentRole === 'qf' ? 'enf' : 'qf';
+      document.getElementById('role-label').textContent = currentRole === 'qf'
+        ? 'QF Admin · Dra. L. Valencia'
+        : 'Enfermería Superior · Jefe C. Ramírez';
+    }
+
+    renderGrid('all');
+  </script>
+
+
+</body></html>

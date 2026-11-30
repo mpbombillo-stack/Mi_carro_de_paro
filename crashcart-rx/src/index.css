@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F4C81;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EAF1FF;
+  --color-on-primary-container: #001C37;
+  --color-primary-hover: #0A3A63;
+  --color-surface: #F8FAFC;
+  --color-on-surface: #0F172A;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #0F172A;
+  --color-surface-muted: #F1F5F9;
+  --color-on-surface-muted: #475569;
+  --color-outline: #E2E8F0;
+  --color-outline-strong: #CBD5E1;
+
+  --color-status-expired: #881337;
+  --color-on-status-expired: #FFFFFF;
+  --color-status-expired-container: #FFF1F2;
+  --color-on-status-expired-container: #881337;
+
+  --color-status-red: #DC2626;
+  --color-on-status-red: #FFFFFF;
+  --color-status-red-container: #FEF2F2;
+  --color-on-status-red-container: #991B1B;
+
+  --color-status-amber: #D97706;
+  --color-on-status-amber: #1E293B;
+  --color-status-amber-container: #FFFBEB;
+  --color-on-status-amber-container: #92400E;
+
+  --color-status-green: #059669;
+  --color-on-status-green: #02211A;
+  --color-status-green-container: #ECFDF5;
+  --color-on-status-green-container: #065F46;
+
+  --color-status-backorder: #475569;
+  --color-on-status-backorder: #FFFFFF;
+  --color-status-backorder-container: #F1F5F9;
+  --color-on-status-backorder-container: #334155;
+
+  --font-display: "Albert Sans", sans-serif;
+  --font-headline: "Albert Sans", sans-serif;
+  --font-title: "Albert Sans", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-label: "Lato", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}

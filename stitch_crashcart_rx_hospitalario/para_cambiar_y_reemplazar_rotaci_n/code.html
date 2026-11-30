@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Cambiar y Reemplazar — CrashCart RX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F4C81',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#001C37',
+        'primary-hover': '#0A3A63',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-expired': '#881337',
+        'on-status-expired': '#FFFFFF',
+        'status-expired-container': '#FFF1F2',
+        'on-status-expired-container': '#881337',
+        'status-red': '#DC2626',
+        'on-status-red': '#FFFFFF',
+        'status-red-container': '#FEF2F2',
+        'on-status-red-container': '#991B1B',
+        'status-amber': '#D97706',
+        'on-status-amber': '#1E293B',
+        'status-amber-container': '#FFFBEB',
+        'on-status-amber-container': '#92400E',
+        'status-green': '#059669',
+        'on-status-green': '#02211A',
+        'status-green-container': '#ECFDF5',
+        'on-status-green-container': '#065F46',
+        'status-backorder': '#475569',
+        'on-status-backorder': '#FFFFFF',
+        'status-backorder-container': '#F1F5F9',
+        'on-status-backorder-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-surface block leading-tight">CrashCart RX</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted block">ADT-SRF-FR-025</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+            <a href="../dashboard-ejecutivo/DashboardEjecutivo.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+              Dashboard Global
+            </a>
+            <a href="../planificador-rotacion/PlanificadorRotacion.html" class="px-3.5 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg flex items-center gap-1.5">
+              <span>Para Cambiar y Reemplazar</span>
+              <span class="px-2 py-0.5 rounded-full bg-status-red text-on-status-red font-mono text-mono-sm tabular-nums">180</span>
+            </a>
+            <a href="../apertura-firma-digital/AperturaYFirmaDigital.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+              Apertura y Firmas
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-muted border border-outline-strong text-on-surface font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-status-green" aria-hidden="true"></span>
+            QF Admin · Dra. L. Valencia
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+      <!-- Header & Action -->
+      <section class="bg-surface-card border border-outline rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Planificador de Rotación — &#34;Para Cambiar y Reemplazar&#34;</h1>
+          <p class="font-body text-body-sm text-on-surface-muted">Consolidado cronológico automático de 7 ítems vencidos y 173 en semáforo Rojo (&lt; 6 meses) en los 19 servicios.</p>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="generatePickingOrder()" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_pharmacy</span>
+          <span data-design-text-token="label-lg">Generar Orden de Alistamiento en Farmacia</span>
+        </button>
+      </section>
+
+      <!-- Picking Order Confirmation Banner -->
+      <div id="picking-banner" class="hidden p-4 rounded-md bg-primary-container border border-primary flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="font-headline text-title-md text-on-primary-container block">Orden de Alistamiento #AL-2026-1129 Generada</span>
+          <span id="picking-summary" class="font-body text-body-sm text-on-primary-container"></span>
+        </div>
+        <a href="../apertura-firma-digital/AperturaYFirmaDigital.html" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm">Iniciar Ronda de Reemplazo →</a>
+      </div>
+
+      <!-- Chronological Table -->
+      <section class="bg-surface-card border border-outline rounded-md overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-outline">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Alistar</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Fecha Vencimiento</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Medicamento / Dispositivo</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Carro / Kit</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Cant.</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Lote Actual</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Prioridad</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr class="hover:bg-surface">
+                <td class="px-4 py-3"><input type="checkbox" checked class="pick-cb rounded text-primary focus:ring-primary"></td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-status-expired text-on-status-expired font-mono text-mono-sm tabular-nums">2026-11-17 (-12d)</span></td>
+                <td class="px-4 py-3 font-label text-label-lg text-on-surface">Prueba rápida VIH 1/2</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">Carro de Paro Urgencias</td>
+                <td class="px-4 py-3 font-mono text-mono-md tabular-nums">2</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">VIH-2024B</td>
+                <td class="px-4 py-3 font-label text-label-sm text-status-expired">Inmediata (Vencido)</td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-4 py-3"><input type="checkbox" checked class="pick-cb rounded text-primary focus:ring-primary"></td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-status-expired text-on-status-expired font-mono text-mono-sm tabular-nums">2026-11-22 (-7d)</span></td>
+                <td class="px-4 py-3 font-label text-label-lg text-on-surface">Diazepam 10 mg/2 ml</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">Stock Cirugía Salas</td>
+                <td class="px-4 py-3 font-mono text-mono-md tabular-nums">4</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">DZP-8102</td>
+                <td class="px-4 py-3 font-label text-label-sm text-status-expired">Inmediata (Vencido)</td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-4 py-3"><input type="checkbox" checked class="pick-cb rounded text-primary focus:ring-primary"></td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-status-red-container text-on-status-red-container font-mono text-mono-sm tabular-nums">2027-01-12 (44d)</span></td>
+                <td class="px-4 py-3 font-label text-label-lg text-on-surface">Prueba rápida VIH</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">Kit Forense de Violencia</td>
+                <td class="px-4 py-3 font-mono text-mono-md tabular-nums">2</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">VIH-2501A</td>
+                <td class="px-4 py-3 font-label text-label-sm text-status-red">Rojo (&lt; 6 meses)</td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-4 py-3"><input type="checkbox" checked class="pick-cb rounded text-primary focus:ring-primary"></td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-status-red-container text-on-status-red-container font-mono text-mono-sm tabular-nums">2027-01-31 (63d)</span></td>
+                <td class="px-4 py-3 font-label text-label-lg text-on-surface">Lidocaína Jalea 2% 30g</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">Carro de Paro Urgencias</td>
+                <td class="px-4 py-3 font-mono text-mono-md tabular-nums">2</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">L-88412A</td>
+                <td class="px-4 py-3 font-label text-label-sm text-status-red">Rojo (&lt; 6 meses)</td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-4 py-3"><input type="checkbox" checked class="pick-cb rounded text-primary focus:ring-primary"></td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-status-red-container text-on-status-red-container font-mono text-mono-sm tabular-nums">2027-02-01 (64d)</span></td>
+                <td class="px-4 py-3 font-label text-label-lg text-on-surface">Tubo Endotraqueal #5.5</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">Kit Pediátrico Urgencias</td>
+                <td class="px-4 py-3 font-mono text-mono-md tabular-nums">2</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">TET-5519</td>
+                <td class="px-4 py-3 font-label text-label-sm text-status-red">Rojo (&lt; 6 meses)</td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-4 py-3"><input type="checkbox" checked class="pick-cb rounded text-primary focus:ring-primary"></td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-status-red-container text-on-status-red-container font-mono text-mono-sm tabular-nums">2027-02-28 (91d)</span></td>
+                <td class="px-4 py-3 font-label text-label-lg text-on-surface">Naloxona 0.4 mg/ml</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">Carro de Paro Cirugía Observación</td>
+                <td class="px-4 py-3 font-mono text-mono-md tabular-nums">3</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">NAL-1120</td>
+                <td class="px-4 py-3 font-label text-label-sm text-status-red">Rojo (&lt; 6 meses)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function generatePickingOrder() {
+      const count = document.querySelectorAll('.pick-cb:checked').length;
+      document.getElementById('picking-summary').textContent = `${count} líneas seleccionadas para reposición en una sola ronda de farmacia.`;
+      document.getElementById('picking-banner').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

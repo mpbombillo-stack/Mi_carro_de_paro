@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apertura y Firma Digital — CrashCart RX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F4C81',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#001C37',
+        'primary-hover': '#0A3A63',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-expired': '#881337',
+        'on-status-expired': '#FFFFFF',
+        'status-expired-container': '#FFF1F2',
+        'on-status-expired-container': '#881337',
+        'status-red': '#DC2626',
+        'on-status-red': '#FFFFFF',
+        'status-red-container': '#FEF2F2',
+        'on-status-red-container': '#991B1B',
+        'status-amber': '#D97706',
+        'on-status-amber': '#1E293B',
+        'status-amber-container': '#FFFBEB',
+        'on-status-amber-container': '#92400E',
+        'status-green': '#059669',
+        'on-status-green': '#02211A',
+        'status-green-container': '#ECFDF5',
+        'on-status-green-container': '#065F46',
+        'status-backorder': '#475569',
+        'on-status-backorder': '#FFFFFF',
+        'status-backorder-container': '#F1F5F9',
+        'on-status-backorder-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-surface block leading-tight">CrashCart RX</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted block">ADT-SRF-FR-025</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+            <a href="../dashboard-ejecutivo/DashboardEjecutivo.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+              Dashboard Global
+            </a>
+            <a href="../planificador-rotacion/PlanificadorRotacion.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg flex items-center gap-1.5">
+              <span>Para Cambiar y Reemplazar</span>
+              <span class="px-2 py-0.5 rounded-full bg-status-red text-on-status-red font-mono text-mono-sm tabular-nums">180</span>
+            </a>
+            <a href="../apertura-firma-digital/AperturaYFirmaDigital.html" class="px-3.5 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+              Apertura y Firmas
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-muted border border-outline-strong text-on-surface font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-status-green" aria-hidden="true"></span>
+            Enfermería Superior · Jefe C. Ramírez
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+      <!-- Contextual Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <a href="../detalle-carro-kit/DetalleCarroKit.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-primary-hover">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span>Volver a Carro de Paro Urgencias</span>
+          </a>
+          <h1 class="font-headline text-headline-lg text-on-surface mt-1">Registro de Apertura, Precintos y Firma Digital</h1>
+          <p class="font-body text-body-sm text-on-surface-muted">Flujo Cero Papel · Estándar ADT-SRF-FR-025 · Carro de Paro Urgencias</p>
+        </div>
+      </div>
+
+      <!-- Step 1: Motivo de Apertura -->
+      <section class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center">1</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Motivo de Apertura</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <label class="p-3.5 rounded-md border-2 border-primary bg-primary-container cursor-pointer flex items-center gap-2.5">
+            <input type="radio" name="motivo" value="mensual" checked class="text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">Revisión mensual programada</span>
+          </label>
+          <label class="p-3.5 rounded-md border border-outline hover:border-outline-strong cursor-pointer flex items-center gap-2.5">
+            <input type="radio" name="motivo" value="codigo_azul" class="text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">Uso en Código Azul / Emergencia</span>
+          </label>
+          <label class="p-3.5 rounded-md border border-outline hover:border-outline-strong cursor-pointer flex items-center gap-2.5">
+            <input type="radio" name="motivo" value="vencimiento" class="text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">Cambio por próximo vencimiento</span>
+          </label>
+          <label class="p-3.5 rounded-md border border-outline hover:border-outline-strong cursor-pointer flex items-center gap-2.5">
+            <input type="radio" name="motivo" value="reposicion" class="text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">Reposición de stock</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 2: Trazabilidad de Precintos -->
+      <section class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center">2</span>
+            <h2 class="font-headline text-headline-md text-on-surface">Trazabilidad de Precintos Seriados</h2>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Soporte automático: Precinto único, Doble precinto (Kit Rojo) o Sin Candado</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted">Candado Abierto (Anterior en Sistema)</span>
+            <span class="font-mono text-headline-md text-on-surface tabular-nums">#22213379</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Instalado el 2026-10-15 por QF L. Valencia</span>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Candado Nuevo Instalado (Obligatorio)</span>
+            <input id="new-seal-input" type="text" value="22213390" placeholder="Digite serial de 8 dígitos..." class="w-full px-3.5 py-2.5 rounded bg-surface-card border border-outline-strong font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <span class="font-body text-body-sm text-on-surface-muted">Confirme el serial físico del nuevo precinto antes de cerrar el carro.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 3: Registro de Novedades / Cambios -->
+      <section class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center">3</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Novedades, Consumo o Rotación por Vencimiento</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="p-3 rounded border border-outline flex items-center justify-between gap-3 cursor-pointer hover:bg-surface">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+              <div>
+                <span class="font-label text-label-lg text-on-surface block">Prueba rápida VIH 1/2</span>
+                <span class="font-body text-body-sm text-status-expired">Retiro por vencimiento (FV 2026-11-17)</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-muted">2 uds</span>
+          </label>
+          <label class="p-3 rounded border border-outline flex items-center justify-between gap-3 cursor-pointer hover:bg-surface">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" class="rounded text-primary focus:ring-primary">
+              <div>
+                <span class="font-label text-label-lg text-on-surface block">Lidocaína Jalea 2% 30g</span>
+                <span class="font-body text-body-sm text-status-red">Rotación preventiva (FV 2027-01-31)</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-muted">2 tubos</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 4: Panel de Firma Digital Dual -->
+      <section class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-5">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center">4</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Panel de Firma Digital Dual (Sin Impresión)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Nurse Signature Pad -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface">Enfermería Superior / Jefe de Servicio</span>
+              <button type="button" onclick="clearCanvas(&#39;pad-enf&#39;)" class="font-label text-label-sm text-primary hover:text-primary-hover">Limpiar firma</button>
+            </div>
+            <canvas id="pad-enf" width="440" height="150" class="w-full h-36 bg-surface border border-outline-strong rounded-md cursor-crosshair touch-none"></canvas>
+            <span class="font-mono text-mono-sm text-on-surface-muted">Jefe Carlos Ramírez · RETHUS 88421 · Urgencias</span>
+          </div>
+
+          <!-- Pharmacist Signature Pad -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface">Químico Farmacéutico / Director Técnico</span>
+              <button type="button" onclick="clearCanvas(&#39;pad-qf&#39;)" class="font-label text-label-sm text-primary hover:text-primary-hover">Limpiar firma</button>
+            </div>
+            <canvas id="pad-qf" width="440" height="150" class="w-full h-36 bg-surface border border-outline-strong rounded-md cursor-crosshair touch-none"></canvas>
+            <span class="font-mono text-mono-sm text-on-surface-muted">Dra. Laura Valencia · TP 104829 · Servicio Farmacéutico</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline">
+          <span class="font-body text-body-sm text-on-surface-muted">Al firmar se genera registro inmutable con sello de fecha/hora y hash SHA-256.</span>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="generateReceipt()" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg">Firmar y Generar Comprobante Digital</span>
+          </button>
+        </div>
+
+        <!-- Verifiable Digital Receipt -->
+        <div id="digital-receipt" class="hidden p-4 rounded-md bg-status-green-container border border-status-green flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-headline text-title-md text-on-status-green-container">Comprobante Digital Verificado · ADT-SRF-FR-025</span>
+            <span class="font-mono text-mono-sm text-on-status-green-container tabular-nums">2026-11-29 14:56:04 COT</span>
+          </div>
+          <p class="font-body text-body-sm text-on-status-green-container">
+            Precinto actualizado: <strong>#22213379 → #<span id="receipt-seal">22213390</span></strong> · Validado por Enfermería Superior y Químico Farmacéutico.
+          </p>
+          <span class="font-mono text-mono-sm text-on-status-green-container break-all">Hash de integridad: sha256:9f84c2b1e7d04a118c33b9e2a41f009d7e62c810</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function initPad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      });
+      window.addEventListener('pointerup', () => { drawing = false; });
+    }
+
+    function clearCanvas(id) {
+      const c = document.getElementById(id);
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    function generateReceipt() {
+      const seal = document.getElementById('new-seal-input').value || '22213390';
+      document.getElementById('receipt-seal').textContent = seal;
+      document.getElementById('digital-receipt').classList.remove('hidden');
+    }
+
+    initPad('pad-enf');
+    initPad('pad-qf');
+  </script>
+
+
+</body></html>

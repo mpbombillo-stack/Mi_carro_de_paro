@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de Carro / Kit — CrashCart RX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F4C81',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#001C37',
+        'primary-hover': '#0A3A63',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-expired': '#881337',
+        'on-status-expired': '#FFFFFF',
+        'status-expired-container': '#FFF1F2',
+        'on-status-expired-container': '#881337',
+        'status-red': '#DC2626',
+        'on-status-red': '#FFFFFF',
+        'status-red-container': '#FEF2F2',
+        'on-status-red-container': '#991B1B',
+        'status-amber': '#D97706',
+        'on-status-amber': '#1E293B',
+        'status-amber-container': '#FFFBEB',
+        'on-status-amber-container': '#92400E',
+        'status-green': '#059669',
+        'on-status-green': '#02211A',
+        'status-green-container': '#ECFDF5',
+        'on-status-green-container': '#065F46',
+        'status-backorder': '#475569',
+        'on-status-backorder': '#FFFFFF',
+        'status-backorder-container': '#F1F5F9',
+        'on-status-backorder-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-surface block leading-tight">CrashCart RX</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted block">ADT-SRF-FR-025</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+            <a href="../dashboard-ejecutivo/DashboardEjecutivo.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+              Dashboard Global
+            </a>
+            <a href="../planificador-rotacion/PlanificadorRotacion.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg flex items-center gap-1.5">
+              <span>Para Cambiar y Reemplazar</span>
+              <span class="px-2 py-0.5 rounded-full bg-status-red text-on-status-red font-mono text-mono-sm tabular-nums">180</span>
+            </a>
+            <a href="../apertura-firma-digital/AperturaYFirmaDigital.html" class="px-3.5 py-2 rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+              Apertura y Firmas
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleRole()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-muted border border-outline-strong text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-status-green" aria-hidden="true"></span>
+            <span id="role-label" class="font-label text-label-sm">QF Admin · Dra. L. Valencia</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+      <!-- Contextual Cart Header -->
+      <section class="bg-surface-card border border-outline rounded-lg p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <a href="../dashboard-ejecutivo/DashboardEjecutivo.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-primary-hover w-fit">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Volver al Dashboard Global</span>
+            </a>
+            <h1 class="font-headline text-headline-lg text-on-surface">Carro de Paro Urgencias — Checklist Digital</h1>
+            <p class="font-body text-body-sm text-on-surface-muted">Servicio de Urgencias · Piso 1 · 62 líneas activas · 148 unidades</p>
+          </div>
+
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../apertura-firma-digital/AperturaYFirmaDigital.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Registrar Apertura / Auditoría</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-outline">
+          <div class="p-3 rounded bg-surface border border-outline">
+            <span class="font-body text-body-sm text-on-surface-muted block">Candado Instalado</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums">#22213390</span>
+          </div>
+          <div class="p-3 rounded bg-surface border border-outline">
+            <span class="font-body text-body-sm text-on-surface-muted block">Candado Anterior (Bitácora)</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">#22213379</span>
+          </div>
+          <div class="p-3 rounded bg-surface border border-outline">
+            <span class="font-body text-body-sm text-on-surface-muted block">Última Auditoría</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">2026-11-15</span>
+          </div>
+          <div class="p-3 rounded bg-surface border border-outline">
+            <span class="font-body text-body-sm text-on-surface-muted block">Próxima Revisión Programada</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">2026-12-15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Pills -->
+      <section class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtros de semaforización">
+          <button type="button" onclick="filterItems(&#39;all&#39;)" id="tab-all" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todos (10)</button>
+          <button type="button" onclick="filterItems(&#39;expired&#39;)" id="tab-expired" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-outline text-status-expired font-label text-label-sm">Vencidos (1)</button>
+          <button type="button" onclick="filterItems(&#39;red&#39;)" id="tab-red" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-outline text-status-red font-label text-label-sm">Rojo &lt;6m (4)</button>
+          <button type="button" onclick="filterItems(&#39;amber&#39;)" id="tab-amber" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-outline text-on-status-amber-container font-label text-label-sm">Amarillo 6-12m (2)</button>
+          <button type="button" onclick="filterItems(&#39;backorder&#39;)" id="tab-backorder" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-outline text-status-backorder font-label text-label-sm">Desabastecidos (1)</button>
+        </div>
+        <span id="role-hint" class="font-body text-body-sm text-on-surface-muted">Modo QF Admin: rotación directa de lotes habilitada.</span>
+      </section>
+
+      <!-- Inventory Table -->
+      <section class="bg-surface-card border border-outline rounded-md overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-muted border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Nombre</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Concentración / Calibre</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Forma Farmacéutica / Tipo</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Cant.</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Fecha Vencimiento</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Lote</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Registro INVIMA</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted">Estado Registro</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-on-surface-muted text-right">Acción QF</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Replace / Rotate Modal -->
+    <div id="rotate-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4">
+      <div class="bg-surface-card border border-outline rounded-lg max-w-md w-full p-6 flex flex-col gap-4 shadow-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Reemplazar / Rotar Ítem</h2>
+          <button type="button" onclick="closeRotateModal()" class="p-1 rounded hover:bg-surface-muted text-on-surface-muted" aria-label="Cerrar">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <p id="modal-item-name" class="font-label text-label-lg text-primary"></p>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface">Nuevo Lote</span>
+            <input id="modal-lot" type="text" value="L-99420B" class="px-3 py-2 rounded border border-outline-strong font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface">Nueva Fecha de Vencimiento</span>
+            <input id="modal-fv" type="date" value="2028-06-30" class="px-3 py-2 rounded border border-outline-strong font-mono text-mono-md">
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRotateModal()" class="px-4 py-2 rounded border border-outline-strong font-label text-label-lg text-on-surface">Cancelar</button>
+          <button type="button" onclick="confirmRotate()" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Guardar en Bitácora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 1, name: "Prueba rápida VIH 1/2", conc: "Cassette x 1", form: "Dispositivo Diagnóstico", qty: 2, fv: "2026-11-17", days: "-12d", status: "expired", lot: "VIH-2024B", invima: "2020RD-0006120", regStatus: "Vigente" },
+      { id: 2, name: "Lidocaína Jalea 2%", conc: "30 g", form: "Jalea tópica", qty: 2, fv: "2027-01-31", days: "63d", status: "red", lot: "L-88412A", invima: "2021M-0014210-R1", regStatus: "Vigente" },
+      { id: 3, name: "Tubo Endotraqueal #5.5", conc: "5.5 mm c/balón", form: "Dispositivo Médico", qty: 2, fv: "2027-02-01", days: "64d", status: "red", lot: "TET-5519", invima: "2019DM-0019842", regStatus: "Vigente" },
+      { id: 4, name: "Naloxona Clorhidrato", conc: "0.4 mg / ml", form: "Solución Inyectable", qty: 3, fv: "2027-02-28", days: "91d", status: "red", lot: "NAL-1120", invima: "2022M-0008411", regStatus: "En trámite de renovación" },
+      { id: 5, name: "Prueba rápida VIH (Reserva)", conc: "Cassette x 1", form: "Dispositivo Diagnóstico", qty: 1, fv: "2027-01-12", days: "44d", status: "red", lot: "VIH-2501A", invima: "2020RD-0006120", regStatus: "Vigente" },
+      { id: 6, name: "Amiodarona Clorhidrato", conc: "150 mg / 3 ml", form: "Solución Inyectable", qty: 6, fv: "2027-06-15", days: "198d", status: "amber", lot: "AMI-4410", invima: "2018M-0007912-R2", regStatus: "Vital No Disponible" },
+      { id: 7, name: "Bicarbonato de Sodio", conc: "10 mEq / 10 ml", form: "Solución Inyectable", qty: 5, fv: "2027-08-20", days: "264d", status: "amber", lot: "BIC-3391", invima: "2017M-0012041", regStatus: "Vital No Disponible" },
+      { id: 8, name: "Adrenalina (Epinefrina)", conc: "1 mg / ml", form: "Solución Inyectable", qty: 10, fv: "2028-04-30", days: "518d", status: "green", lot: "ADR-9921", invima: "2021M-0004512", regStatus: "Vital No Disponible" },
+      { id: 9, name: "Spinocan #25", conc: "25G x 3.5\"", form: "Aguja Espinal", qty: 4, fv: "2028-07-15", days: "594d", status: "green", lot: "SP25-772", invima: "2020DM-0021450", regStatus: "No requiere" },
+      { id: 10, name: "Abacavir 300 mg", conc: "300 mg", form: "Tableta recubierta", qty: 0, fv: "2027-04-01", days: "Back-order", status: "backorder", lot: "N/A", invima: "2021M-0018890", regStatus: "Desabastecido INVIMA" }
+    ];
+
+    let currentRole = 'qf';
+    let currentFilter = 'all';
+    let editingId = null;
+
+    function fvBadge(item) {
+      if (item.status === 'expired') return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-expired text-on-status-expired font-mono text-mono-sm tabular-nums">${item.fv} (${item.days})</span>`;
+      if (item.status === 'red') return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-red-container text-on-status-red-container font-mono text-mono-sm tabular-nums">${item.fv} (${item.days})</span>`;
+      if (item.status === 'amber') return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-amber-container text-on-status-amber-container font-mono text-mono-sm tabular-nums">${item.fv} (${item.days})</span>`;
+      if (item.status === 'backorder') return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-backorder-container text-on-status-backorder-container border border-outline-strong font-mono text-mono-sm">Back-order INVIMA</span>`;
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-green-container text-on-status-green-container font-mono text-mono-sm tabular-nums">${item.fv} (${item.days})</span>`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('inventory-tbody');
+      const list = currentFilter === 'all' ? ITEMS : ITEMS.filter(i => i.status === currentFilter);
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-surface transition-colors duration-state-change">
+          <td class="px-4 py-3 font-label text-label-lg text-on-surface">${item.name}</td>
+          <td class="px-4 py-3 font-body text-body-md text-on-surface-muted">${item.conc}</td>
+          <td class="px-4 py-3 font-body text-body-sm text-on-surface-muted">${item.form}</td>
+          <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">${item.qty}</td>
+          <td class="px-4 py-3">${fvBadge(item)}</td>
+          <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">${item.lot}</td>
+          <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted tabular-nums">${item.invima}</td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-0.5 rounded bg-surface-muted text-on-surface font-label text-label-sm">${item.regStatus}</span>
+          </td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            ${currentRole === 'qf'
+              ? `<button type="button" onclick="openRotateModal(${item.id})" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">Reemplazar / Rotar</button>`
+              : `<span class="font-body text-body-sm text-on-surface-muted">Solo lectura</span>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterItems(f) {
+      currentFilter = f;
+      ['all', 'expired', 'red', 'amber', 'backorder'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (k === f) {
+          btn.className = 'px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-sm';
+        }
+      });
+      renderTable();
+    }
+
+    function openRotateModal(id) {
+      editingId = id;
+      const item = ITEMS.find(i => i.id === id);
+      document.getElementById('modal-item-name').textContent = `${item.name} (${item.conc})`;
+      document.getElementById('rotate-modal').classList.remove('hidden');
+    }
+
+    function closeRotateModal() {
+      document.getElementById('rotate-modal').classList.add('hidden');
+    }
+
+    function confirmRotate() {
+      const item = ITEMS.find(i => i.id === editingId);
+      if (item) {
+        item.lot = document.getElementById('modal-lot').value || 'L-99420B';
+        item.fv = document.getElementById('modal-fv').value || '2028-06-30';
+        item.status = 'green';
+        item.days = '578d';
+      }
+      closeRotateModal();
+      renderTable();
+    }
+
+    function toggleRole() {
+      currentRole = currentRole === 'qf' ? 'enf' : 'qf';
+      document.getElementById('role-label').textContent = currentRole === 'qf'
+        ? 'QF Admin · Dra. L. Valencia'
+        : 'Enfermería Superior · Jefe C. Ramírez';
+      document.getElementById('role-hint').textContent = currentRole === 'qf'
+        ? 'Modo QF Admin: rotación directa de lotes habilitada.'
+        : 'Modo Enfermería Superior: consulta y verificación en piso (use Registrar Apertura para novedades).';
+      renderTable();
+    }
+
+    renderTable();
+  </script>
+
+
+</body></html>

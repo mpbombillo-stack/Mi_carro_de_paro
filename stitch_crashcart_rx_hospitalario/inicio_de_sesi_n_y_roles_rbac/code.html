@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesión — CrashCart RX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F4C81',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#001C37',
+        'primary-hover': '#0A3A63',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-expired': '#881337',
+        'on-status-expired': '#FFFFFF',
+        'status-expired-container': '#FFF1F2',
+        'on-status-expired-container': '#881337',
+        'status-red': '#DC2626',
+        'on-status-red': '#FFFFFF',
+        'status-red-container': '#FEF2F2',
+        'on-status-red-container': '#991B1B',
+        'status-amber': '#D97706',
+        'on-status-amber': '#1E293B',
+        'status-amber-container': '#FFFBEB',
+        'on-status-amber-container': '#92400E',
+        'status-green': '#059669',
+        'on-status-green': '#02211A',
+        'status-green-container': '#ECFDF5',
+        'on-status-green-container': '#065F46',
+        'status-backorder': '#475569',
+        'on-status-backorder': '#FFFFFF',
+        'status-backorder-container': '#F1F5F9',
+        'on-status-backorder-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between gap-8 px-4 py-8 sm:px-6 lg:px-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Institutional Top Bar -->
+    <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-outline">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">medical_services</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-on-surface block">CrashCart RX</span>
+          <span class="font-body text-body-sm text-on-surface-muted block">Servicio Farmacéutico · Control Digital Cero Papel</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+        <span class="font-mono text-mono-sm tabular-nums">Estándar ADT-SRF-FR-025</span>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Clinical Context -->
+      <section class="lg:col-span-5 flex flex-col gap-5">
+        <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-status-green-container text-on-status-green-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-status-green" aria-hidden="true"></span>
+          19 Carros y Kits Activos · Trazabilidad INVIMA
+        </span>
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+          Control Digital de Carros de Paro y Kits Asistenciales
+        </h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Elimina formatos impresos en urgencias, UCI, cirugía y hospitalización. Consulta disponibilidad en segundos, audita precintos seriados y valida cierres mensuales con firma digital dual.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="bg-surface-card border border-outline rounded-md p-4">
+            <span class="font-mono text-mono-md text-primary block tabular-nums">1.130 líneas</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Inventario vigilado</span>
+          </div>
+          <div class="bg-surface-card border border-outline rounded-md p-4">
+            <span class="font-mono text-mono-md text-status-red block tabular-nums">180 alertas</span>
+            <span class="font-body text-body-sm text-on-surface-muted">7 vencidos · 173 &lt; 6m</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Auth Form Card -->
+      <section class="lg:col-span-7 bg-surface-card border border-outline rounded-lg p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-on-surface">Ingreso al Sistema</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">Seleccione su perfil asistencial o utilice el acceso demo rápido para evaluar permisos RBAC.</p>
+        </div>
+
+        <!-- Role Selector Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Selector de perfil RBAC">
+          <button type="button" id="role-qf-btn" onclick="selectRole(&#39;qf&#39;)" class="text-left p-4 rounded-md border-2 border-primary bg-primary-container text-on-primary-container flex flex-col gap-1 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">science</span>
+              <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-primary text-on-primary">Permisos totales</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface mt-1">Químico Farmacéutico (QF Admin)</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Edición de carros, rotación de lotes, INVIMA y firma técnica.</span>
+          </button>
+
+          <button type="button" id="role-enf-btn" onclick="selectRole(&#39;enf&#39;)" class="text-left p-4 rounded-md border border-outline bg-surface-card text-on-surface hover:border-outline-strong flex flex-col gap-1 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-on-surface-muted text-headline-md" aria-hidden="true">stethoscope</span>
+              <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-muted text-on-surface-muted">Piso y Auditoría</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface mt-1">Enfermería Superior / Jefe</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Consulta en tiempo real, apertura de precintos y firma táctil.</span>
+          </button>
+        </div>
+
+        <!-- Credentials Form -->
+        <form onsubmit="handleLogin(event)" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Usuario institucional</span>
+              <input id="username-input" type="text" value="qf.valencia@clinica.gov.co" class="w-full px-3.5 py-2.5 rounded bg-surface-card border border-outline-strong text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Registro / Clave</span>
+              <input id="password-input" type="password" value="••••••••••••" class="w-full px-3.5 py-2.5 rounded bg-surface-card border border-outline-strong text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar Sesión Clínica</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Demo Access -->
+        <div class="pt-4 border-t border-outline flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted">Acceso Demo Rápido (1 clic)</span>
+            <span id="demo-status" class="font-body text-body-sm text-primary hidden"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="quickDemo(&#39;qf&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-muted border border-outline-strong text-on-surface hover:bg-primary-container hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span class="font-label text-label-lg">Demo QF Admin</span>
+            </button>
+            <button type="button" onclick="quickDemo(&#39;enf&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-muted border border-outline-strong text-on-surface hover:bg-primary-container hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">medical_information</span>
+              <span class="font-label text-label-lg">Demo Enfermería Superior</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto pt-6 border-t border-outline flex flex-wrap items-center justify-between gap-4 text-on-surface-muted">
+      <span class="font-body text-body-sm">Clínica de Mediana y Alta Complejidad · Servicio Farmacéutico</span>
+      <span class="font-mono text-mono-sm">Resolución 3100 · Trazabilidad INVIMA · Cero Papel</span>
+    </footer>
+  </div>
+
+  <script>
+    function selectRole(role) {
+      const qfBtn = document.getElementById('role-qf-btn');
+      const enfBtn = document.getElementById('role-enf-btn');
+      const userInput = document.getElementById('username-input');
+      if (role === 'qf') {
+        qfBtn.className = 'text-left p-4 rounded-md border-2 border-primary bg-primary-container text-on-primary-container flex flex-col gap-1 transition-colors duration-state-change';
+        enfBtn.className = 'text-left p-4 rounded-md border border-outline bg-surface-card text-on-surface hover:border-outline-strong flex flex-col gap-1 transition-colors duration-state-change';
+        userInput.value = 'qf.valencia@clinica.gov.co';
+      } else {
+        enfBtn.className = 'text-left p-4 rounded-md border-2 border-primary bg-primary-container text-on-primary-container flex flex-col gap-1 transition-colors duration-state-change';
+        qfBtn.className = 'text-left p-4 rounded-md border border-outline bg-surface-card text-on-surface hover:border-outline-strong flex flex-col gap-1 transition-colors duration-state-change';
+        userInput.value = 'enf.ramirez.urgencias@clinica.gov.co';
+      }
+    }
+
+    function quickDemo(role) {
+      selectRole(role);
+      const status = document.getElementById('demo-status');
+      status.classList.remove('hidden');
+      try {
+        localStorage.setItem('crashcart_role', role);
+      } catch (e) {}
+      if (role === 'qf') {
+        status.textContent = 'Sesión QF Admin activa (Dra. Laura Valencia · TP 104829)';
+      } else {
+        status.textContent = 'Sesión Enfermería Superior activa (Jefe Carlos Ramírez · RETHUS 88421)';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userInput = document.getElementById('username-input').value;
+      const role = userInput.includes('enf.') ? 'enf' : 'qf';
+      quickDemo(role);
+    }
+  </script>
+
+
+</body></html>
