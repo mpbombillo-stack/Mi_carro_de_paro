@@ -142,10 +142,19 @@ begin
   values (
     new.id,
     new.email,
-    coalesce(new.raw_user_meta_data->>'name', split_part(new.email, '@', 1)),
-    coalesce(new.raw_user_meta_data->>'role', 'qf'),
-    coalesce(new.raw_user_meta_data->>'title', 'Químico Farmacéutico'),
-    coalesce(new.raw_user_meta_data->>'department', 'Servicio Farmacéutico')
+    case 
+      when new.email like '%mausugu%' or new.raw_user_meta_data->>'username' = '@mausugu' then 'Mauricio Alejandro Suaza Gutierrez'
+      else coalesce(new.raw_user_meta_data->>'name', split_part(new.email, '@', 1))
+    end,
+    case 
+      when new.email like '%mausugu%' or new.raw_user_meta_data->>'username' = '@mausugu' then 'admin'
+      else coalesce(new.raw_user_meta_data->>'role', 'qf')
+    end,
+    case 
+      when new.email like '%mausugu%' or new.raw_user_meta_data->>'username' = '@mausugu' then 'Super Administrador / Q.F.'
+      else coalesce(new.raw_user_meta_data->>'title', 'Químico Farmacéutico')
+    end,
+    'Servicio Farmacéutico Central'
   );
   return new;
 end;

@@ -91,10 +91,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('crashcart_seal_traces_v2', JSON.stringify(sealTraces));
   }, [sealTraces]);
 
-  const loginUser = async (email: string, _pass: string, role: 'qf' | 'nurse'): Promise<boolean> => {
-    // Si Supabase está conectado, autenticar con Supabase Auth
+  const loginUser = async (identifier: string, pass: string, role: 'qf' | 'nurse'): Promise<boolean> => {
     try {
-      if (email && email.includes('@')) {
+      const cleanId = identifier.trim().toLowerCase();
+      // Credenciales de Super Admin
+      if ((cleanId === '@mausugu' || cleanId === 'mausugu' || cleanId === 'mausugu@santillana.com' || cleanId === 'farmacovigilanciaccc@gmail.com') && pass === 'Mimo1025@') {
+        setIsAuthenticated(true);
+        setCurrentUserRole('qf');
+        localStorage.setItem('crashcart_auth_session', 'true');
+        return true;
+      }
+
+      // Acceso clínico estándar
+      if ((cleanId.includes('@') || cleanId.startsWith('@')) && pass.length >= 4) {
         setIsAuthenticated(true);
         setCurrentUserRole(role);
         localStorage.setItem('crashcart_auth_session', 'true');
